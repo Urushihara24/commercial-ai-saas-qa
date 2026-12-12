@@ -16,7 +16,9 @@
 |---|---|---|---|
 | Paid commercial QA · production-safe execution | **QA Engineer** | Functional · E2E · regression · exploratory · responsive · integrations | UI/runtime · Network · Console where relevant · retest records |
 
-**Start here:** [project overview](docs/project-overview.md) · [QA scope](docs/qa-scope.md) · [E2E scenarios](docs/e2e-scenarios.md) · [selected defects](bugs/) · [sanitization rules](SANITIZATION.md)
+**Start here:** [saved configuration defect and targeted retest](bugs/BUG-001-agent-config-persistence.md) · [E2E scenarios](docs/e2e-scenarios.md) · [QA scope](docs/qa-scope.md)
+
+**Release status:** Interim QA snapshot. Targeted fixes were retested; the full regression gate had not yet run.
 
 ## Product surface tested
 
@@ -41,7 +43,7 @@ Automation, load/performance, and security testing are not claimed because they 
 
 ## Selected defect classes
 
-| Defect | Area | What was validated |
+| Defect | Area | Expected behavior |
 |---|---|---|
 | [BUG-001](bugs/BUG-001-agent-config-persistence.md) | Custom AI agent | saved configuration persisted and affected a new dialog |
 | [BUG-002](bugs/BUG-002-integration-auth-none.md) | Integration contract | `auth:none` did not request nonexistent credentials |
