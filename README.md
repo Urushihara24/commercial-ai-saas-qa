@@ -12,13 +12,13 @@
 
 </div>
 
-| Engagement | Role | Coverage | Evidence |
-|---|---|---|---|
-| Paid commercial QA · production-safe execution | **QA Engineer** | Functional · E2E · regression · exploratory · responsive · integrations | UI/runtime · Network · Console where relevant · retest records |
+| Manual cases executed | Defects documented | Published examples | Full regression |
+|---:|---:|---:|---|
+| **150+** | **20+** | **[6 defect reports](#selected-defect-retests)** | Not yet run |
 
 **Start here:** [saved configuration defect and targeted retest](bugs/BUG-001-agent-config-persistence.md) · [E2E scenarios](docs/e2e-scenarios.md) · [QA scope](docs/qa-scope.md)
 
-**Release status:** Interim QA snapshot. Targeted fixes were retested; the full regression gate had not yet run.
+**My role:** QA Engineer. I covered P0/P1 risks across authentication, AI runtime, custom agents, integrations, the generator, and mobile layouts. I retested fixes and checked affected flows separately. This was an interim assessment, not release approval.
 
 ## Product surface tested
 
@@ -41,28 +41,20 @@ Every FAIL required current-run evidence appropriate to the problem: UI state, b
 
 Automation, load/performance, and security testing are not claimed because they were not part of this commercial QA engagement.
 
-## Selected defect classes
+## Selected defect retests
 
-| Defect | Area | Expected behavior |
+All six examples passed their targeted retests. They are a selection, not the pass rate for the entire project.
+
+| Report · priority | Original failure | What changed on retest |
 |---|---|---|
-| [BUG-001](bugs/BUG-001-agent-config-persistence.md) | Custom AI agent | saved configuration persisted and affected a new dialog |
-| [BUG-002](bugs/BUG-002-integration-auth-none.md) | Integration contract | `auth:none` did not request nonexistent credentials |
-| [BUG-003](bugs/BUG-003-generator-reload-duplication.md) | Generator persistence | reload no longer duplicated the active prompt |
-| [BUG-004](bugs/BUG-004-notification-history.md) | Event history | a new event did not replace an earlier archive item |
-| [BUG-005](bugs/BUG-005-api-error-mapping.md) | Error handling | permanent external failure was mapped to the correct SaaS-side message |
-| [BUG-006](bugs/BUG-006-responsive-layout.md) | Responsive UI | status and close controls remained independently usable at narrow widths |
+| [BUG-001](bugs/BUG-001-agent-config-persistence.md) · P1 | A new chat ignored the saved agent setting. | The new chat used the changed value after reload. |
+| [BUG-002](bugs/BUG-002-integration-auth-none.md) · P1 | A no-auth integration stopped at a credentials prompt. | The connection completed without credentials. |
+| [BUG-003](bugs/BUG-003-generator-reload-duplication.md) · P2 | Reloading a draft duplicated its current prompt. | Two consecutive reloads showed one prompt each. |
+| [BUG-004](bugs/BUG-004-notification-history.md) · P1 | A new notification displaced an earlier debit entry. | Both entries remained visible. No payment was made. |
+| [BUG-005](bugs/BUG-005-api-error-mapping.md) · P2 | A permanent access limit was shown as a temporary outage. | The message explained the access limit instead of suggesting a retry. |
+| [BUG-006](bugs/BUG-006-responsive-layout.md) · P2 | The status badge crowded the close button. | The controls had separate hit areas at the checked widths. |
 
 The reports are rewritten public examples of real defect classes. Client-specific wording, identifiers, URLs, screenshots, provider account details, and production evidence were removed.
-
-## Execution snapshot
-
-- **150+** manual test cases executed;
-- **20+** defects documented, with retest where verification was possible;
-- P0/P1 risk coverage across authentication, AI runtime, custom agents, integrations, generator, and responsive/mobile flows;
-- Chrome, Firefox, mobile emulation, and real iPhone Safari coverage;
-- targeted affected regression after fix batches.
-
-The source snapshot represents an interim QA cycle. The final regression gate had not yet been run, so this repository does not claim blanket production approval.
 
 ## Environments
 
